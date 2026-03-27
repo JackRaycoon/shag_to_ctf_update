@@ -1,0 +1,374 @@
+ * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #edeef0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            line-height: 1.4;
+            color: #2c3e4f;
+            padding: 20px 16px 40px;
+        }
+
+        /* главный контейнер как в ВК */
+        .page {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+
+        /* шапка с обложкой (упрощённо) */
+        .cover {
+            height: 180px;
+            background: linear-gradient(145deg, #5181b8, #2a5885);
+            position: relative;
+        }
+
+        /* аватар */
+        .avatar {
+            position: absolute;
+            bottom: -40px;
+            left: 20px;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 4px solid #fff;
+            background: #fff;
+            overflow: hidden;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+            z-index: 2;
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* блок с именем и статусом */
+        .profile-header {
+            padding: 60px 20px 16px 20px;
+            background: #fff;
+            border-bottom: 1px solid #e7e8ec;
+        }
+
+        .name {
+            font-size: 24px;
+            font-weight: 600;
+            color: #000;
+            margin-bottom: 6px;
+        }
+
+        .status {
+            font-size: 14px;
+            color: #818c99;
+            background: #f2f3f5;
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-top: 4px;
+        }
+
+        /* табы (вкладки) */
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #e7e8ec;
+            background: #fff;
+            padding: 0 20px;
+            gap: 24px;
+        }
+
+        .tab-btn {
+            padding: 12px 0;
+            font-size: 15px;
+            font-weight: 500;
+            color: #656e7a;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: 0.2s;
+        }
+
+        .tab-btn.active {
+            color: #2a5885;
+            border-bottom-color: #2a5885;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 20px;
+            background: #fff;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* карточки информации */
+        .info-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .info-row {
+            display: flex;
+            flex-wrap: wrap;
+            border-bottom: 1px solid #f0f2f5;
+            padding-bottom: 10px;
+            margin-bottom: 6px;
+        }
+
+        .info-label {
+            width: 140px;
+            font-weight: 500;
+            color: #656e7a;
+        }
+
+        .info-value {
+            flex: 1;
+            color: #2c3e4f;
+        }
+
+        .section-title {
+            font-weight: 600;
+            font-size: 18px;
+            margin: 20px 0 12px 0;
+            color: #000;
+        }
+
+        .sub-section {
+            margin-top: 20px;
+        }
+
+        /* галерея фото */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 16px;
+            margin-top: 12px;
+        }
+
+        .photo-card {
+            background: #f7f8fa;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+            transition: transform 0.1s ease;
+        }
+
+        .photo-card img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            display: block;
+        }
+
+        .photo-meta {
+            padding: 8px 10px;
+            font-size: 12px;
+            background: #fff;
+            border-top: 1px solid #eef0f2;
+        }
+
+        .photo-caption {
+            color: #2c3e4f;
+            font-weight: 500;
+            margin-bottom: 4px;
+            word-break: break-word;
+        }
+
+        .photo-date {
+            color: #818c99;
+            font-size: 11px;
+        }
+
+        /* стена */
+        .wall-post {
+            background: #fff;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #e7e8ec;
+            overflow: hidden;
+        }
+
+        .post-header {
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #fafbfc;
+            border-bottom: 1px solid #eef0f2;
+        }
+
+        .post-author {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .post-author img {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .post-author-name {
+            font-weight: 600;
+            color: #2a5885;
+        }
+
+        .post-date {
+            font-size: 12px;
+            color: #818c99;
+        }
+
+        .post-content {
+            padding: 16px;
+        }
+
+        .post-text {
+            margin-bottom: 14px;
+            font-size: 14px;
+            line-height: 1.45;
+        }
+
+        .post-image {
+			width: 100%;
+			height: auto;
+			object-fit: contain;
+			border-radius: 8px;
+			margin-top: 10px;
+		}
+
+        hr {
+            margin: 16px 0;
+            border: none;
+            border-top: 1px solid #e7e8ec;
+        }
+
+        .sub-text {
+            font-size: 13px;
+            color: #656e7a;
+        }
+
+        a {
+            color: #2a5885;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* адаптив */
+        @media (max-width: 550px) {
+            .info-label {
+                width: 120px;
+            }
+            .tabs {
+                padding: 0 12px;
+                gap: 16px;
+            }
+            .profile-header {
+                padding-left: 16px;
+                padding-right: 16px;
+            }
+        }
+		
+		/* Модальное окно для увеличенных фото */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    cursor: pointer;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 0.3s ease;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    max-width: 90%;
+    max-height: 90%;
+    object-fit: contain;
+    border-radius: 8px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.modal-caption {
+    position: absolute;
+    bottom: 20px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    color: white;
+    font-size: 14px;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 10px;
+    margin: 0 auto;
+    width: fit-content;
+    border-radius: 20px;
+    backdrop-filter: blur(5px);
+}
+
+.close-modal {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    color: white;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    z-index: 1001;
+}
+
+.close-modal:hover {
+    color: #ccc;
+    transform: scale(1.1);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Эффект наведения на фото в галерее */
+.photo-card {
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.photo-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Эффект наведения на фото в постах */
+.post-image {
+    cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.post-image:hover {
+    opacity: 0.95;
+    transform: scale(1.01);
+}
